@@ -1,5 +1,6 @@
 from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import StandardScaler
+import numpy as np
 
 # TRAIN/DEV/TEST SPLIT
 def split_data(X, y, test_size=0.2, random_state=42):
@@ -56,7 +57,6 @@ def preprocess_data(X, y):
         X (np.ndarray): Features array.
         y (np.ndarray): Labels array.
     """
-    # Split the data
     X_train, X_dev, X_test, y_train, y_dev, y_test = split_data(X, y)
     
     # Standardize the features
