@@ -25,6 +25,7 @@ def block_mean_centroid(X, n_clusters=12, block_size=50):
         centroids[c] = X[start:stop].mean(axis=0)
     return centroids
 
+
 def train_kmeans(X):
     """
     Train a KMeans model on the data.
@@ -36,13 +37,11 @@ def train_kmeans(X):
         kmeans: Trained KMeans model.
         labels: Cluster labels for each point in the dataset.
     """
-    # Compute initial centroids using block mean
-    init_centroids = block_mean_centroid(X, n_clusters=12, block_size=50)
 
     kmeans = KMeans(
             n_clusters=12, 
-            init=init_centroids,
-            n_init=1,
+            init='k-means++',
+            n_init=50,
             max_iter=500,
             tol=1e-4,
             random_state=42
@@ -89,4 +88,36 @@ def train_kmeans_constrained(X):
     print("Silhouette Score:", silhouette_score(X, labels))
     print("Calinski-Harabasz Score:", calinski_harabasz_score(X, labels))
 
+    return kmeans, labels, centroids
+
+def train_kmeans_final(X):
+    """
+    Train a KMeans model on the data for our use case.
+    
+    Args:
+        X (np.ndarray): Features array.
+    
+    Returns:
+        kmeans: Trained KMeans model.
+        labels: Cluster labels for each point in the dataset.
+    """
+
+    kmeans = KMeansConstrained(
+                n_clusters=12, 
+                size_min=50,
+                size_max=50,
+                init='k-means++',
+                n_init=50,
+                max_iter=500,
+                tol=1e-4,
+                random_state=42
+        )
+    
+    labels = kmeans.fit_predict(X)
+    centroids = kmeans.cluster_centers_
+    
+    print(collections.Counter(labels))
+    print("Silhouette Score:", silhouette_score(X, labels))
+    print("Calinski-Harabasz Score:", calinski_harabasz_score(X, labels))
+    
     return kmeans, labels, centroids

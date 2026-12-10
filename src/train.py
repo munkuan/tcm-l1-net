@@ -214,6 +214,7 @@ if __name__ == "__main__":
     # Load and preprocess the data
     X, y = load_data()
     X_train, X_dev, X_test, y_train, y_dev, y_test = preprocess_data(X, y)
+    
 
     # Train the model
     input_shape = (X_train.shape[1],)
