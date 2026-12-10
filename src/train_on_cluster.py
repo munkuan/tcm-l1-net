@@ -9,15 +9,10 @@ from dataproc.pre_proc import preprocess_data
 from train import train_advanced
 
 
-def train_on_cluster(epochs, batch_size):
+def train_on_cluster(X_train, X_dev, y_train, y_dev, epochs, batch_size):
     """
     Train a model on clustered data.
     """
-    # Load and preprocess the data
-    X, y = load_data_clustering()
-    X_train, X_dev, X_test, y_train, y_dev, y_test = preprocess_data(X, y)
-    
-
     # Train the model
     input_shape = (X_train.shape[1],)
     num_classes = y_train.shape[1]
